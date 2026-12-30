@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Research | AIVA Lab</title><link>https://tianyx325.github.io/lab_xiao/en/category/research/</link><atom:link href="https://tianyx325.github.io/lab_xiao/en/category/research/index.xml" rel="self" type="application/rss+xml"/><description>本实验室面向大模型和智能体应用、弱光视觉增强、深度估计与人体动作识别，开展感知前端与自主决策相关研究。</description><generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-US</language><lastBuildDate>Sat, 14 Nov 2026 00:00:00 +0000</lastBuildDate><image><url>https://tianyx325.github.io/lab_xiao/media/icon_hu_60ce1059faf1d6a9.png</url><title>Research</title><link>https://tianyx325.github.io/lab_xiao/en/category/research/</link></image><item><title>Enhance-Then-Deblur Accepted at ACM MM 2026</title><link>https://tianyx325.github.io/lab_xiao/en/blog/2026-acm-mm-enhance-then-deblur/</link><pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate><guid>https://tianyx325.github.io/lab_xiao/en/blog/2026-acm-mm-enhance-then-deblur/</guid><description>&lt;p&gt;From November 10–14, 2026, ACM Multimedia 2026 was held in Rio de Janeiro. Our paper “Enhance-Then-Deblur: Revealing the Sequential Inductive Bias in Joint Low-Light Image Enhancement and Deblurring” was accepted and published.&lt;/p&gt;
+&lt;h2 id="authors"&gt;Authors&lt;/h2&gt;
+&lt;p&gt;Guangbin Zhou (Ph.D. student, first author), Zhaolin Xiao (advisor, corresponding author), Wengai Li, Haonan Su, and Lifeng He (Aichi Prefectural University).&lt;/p&gt;
+&lt;h2 id="key-finding"&gt;Key finding&lt;/h2&gt;
+&lt;p&gt;Joint low-light detail enhancement and deblurring exhibits a Sequential Inductive Bias: enhance-then-deblur is theoretically preferable to deblur-then-enhance.&lt;/p&gt;
+&lt;p&gt;
+&lt;figure class="lab-content-figure" id="figure-figure-1-sequential-inductive-bias-in-joint-low-light-image-detail-enhancement-and-deblurring"&gt;
+&lt;div class="d-flex justify-content-center"&gt;
+&lt;div class="w-100"&gt;&lt;img alt="Sequential inductive bias in joint low-light enhancement and deblurring"
+srcset="https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/01_hu_7df8acb3a975985d.webp 400w, https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/01_hu_7cba8e696778b550.webp 760w, https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/01_hu_5ba023a8659ee2c2.webp 1200w"
+sizes="(max-width: 760px) 100vw, 760px"
+src="https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/01_hu_7cba8e696778b550.webp"
+width="760"
+height="181"
+loading="eager"
+fetchpriority="high"
+decoding="async"
+data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;figcaption&gt;Figure 1. Sequential inductive bias in joint low-light image detail enhancement and deblurring&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;The work drew interest from attendees at the conference.&lt;/p&gt;
+&lt;p&gt;
+&lt;figure class="lab-content-figure" id="figure-figure-2-conference-photo-of-the-paper-authors"&gt;
+&lt;div class="d-flex justify-content-center"&gt;
+&lt;div class="w-100"&gt;&lt;img alt="Conference photo of the paper authors"
+srcset="https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/02_hu_9d0d042bf3b53ff7.webp 400w, https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/02_hu_36ea55f9c7249d7e.webp 760w, https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/02_hu_a21326c3c7ca44a8.webp 1200w"
+sizes="(max-width: 760px) 100vw, 760px"
+src="https://tianyx325.github.io/lab_xiao/blog/2026-acm-mm-enhance-then-deblur/gallery/02_hu_36ea55f9c7249d7e.webp"
+width="760"
+height="190"
+loading="lazy"
+decoding="async"
+data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;figcaption&gt;Figure 2. Conference photo of the paper authors&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;h2 id="venue-and-funding"&gt;Venue and funding&lt;/h2&gt;
+&lt;p&gt;ACM MM is a premier multimedia venue (CCF-A). This edition received 7,103 valid submissions and accepted 1,703 papers (23.9%). This work was supported by NSFC grant 62371389 and Shaanxi Education Department grant 25JK0382.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Paper:&lt;/strong&gt; &lt;a href="https://doi.org/10.1145/3767308.3836239" class="lab-ext" target="_blank" rel="noopener"&gt;https://doi.org/10.1145/3767308.3836239&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Code:&lt;/strong&gt; &lt;a href="https://github.com/simpleOnly1/DDSNet" class="lab-ext" target="_blank" rel="noopener"&gt;https://github.com/simpleOnly1/DDSNet&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Citation:&lt;/strong&gt; Guangbin Zhou, Zhaolin Xiao, Wengai Li, Haonan Su, and Lifeng He. Enhance-Then-Deblur: Revealing the Sequential Inductive Bias in Joint Low-Light Image Enhancement and Deblurring. In Proceedings of the 34th ACM International Conference on Multimedia (MM &amp;lsquo;26). Rio de Janeiro, Brazil, 2026, pp. 15852–15860.&lt;/p&gt;</description></item><item><title>FEDD-Net Accepted at ICASSP 2026</title><link>https://tianyx325.github.io/lab_xiao/en/blog/2026-icassp-fedd-net/</link><pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate><guid>https://tianyx325.github.io/lab_xiao/en/blog/2026-icassp-fedd-net/</guid><description>&lt;p&gt;From May 4–8, 2026, the 51st International Conference on Acoustics, Speech, and Signal Processing (ICASSP 2026) was held in Barcelona, Spain. Our latest research result on low-light image enhancement, “FEDD Net: A Frequency Diagonal Feature Enhanced Dual Branch Diffusion Network for Low Light Image Enhancement”, was accepted and published at the conference.&lt;/p&gt;
+&lt;h2 id="authors-and-contributions"&gt;Authors and contributions&lt;/h2&gt;
+&lt;p&gt;The work was carried out by Wengai Li (Ph.D. student, first author), Zhaolin Xiao (advisor, corresponding author), Haonan Su, and Qifeng Guo (engineer at Shenzhen Shenzhi Future Co., Ltd.), School of Computer Science and Engineering.&lt;/p&gt;
+&lt;h2 id="key-finding"&gt;Key finding&lt;/h2&gt;
+&lt;p&gt;The study points out that diagonal frequency feature degradation affects low-light image restoration. It uses the dual-tree complex wavelet transform to separate high- and low-frequency components, enhances the diagonal high-frequency features through diagonal feature cross-attention, and adopts a dual-branch diffusion decoder to reconstruct low-frequency global structure and high-frequency local details respectively, effectively suppressing image blur and color distortion (Figure 1).&lt;/p&gt;
+&lt;p&gt;
+&lt;figure class="lab-content-figure" id="figure-figure-1-visualization-of-blur-artifacts-and-color-distortion-caused-by-diagonal-frequency-feature-degradation-the-top-row-shows-the-reference-image-and-results-of-state-of-the-art-llie-methods-the-bottom-row-visualizes-their-corresponding-diagonal-frequency-feature-error-maps"&gt;
+&lt;div class="d-flex justify-content-center"&gt;
+&lt;div class="w-100"&gt;&lt;img alt="Visualization of blur artifacts and color distortion caused by diagonal frequency feature degradation"
+srcset="https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/01_hu_5587777878a188c3.webp 400w, https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/01_hu_2ff3e329a5442279.webp 760w, https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/01_hu_83e54c99a5d5002f.webp 1200w"
+sizes="(max-width: 760px) 100vw, 760px"
+src="https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/01_hu_2ff3e329a5442279.webp"
+width="760"
+height="295"
+loading="eager"
+fetchpriority="high"
+decoding="async"
+data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;figcaption&gt;Figure 1. Visualization of blur artifacts and color distortion caused by diagonal frequency feature degradation. The top row shows the reference image and results of state-of-the-art LLIE methods; the bottom row visualizes their corresponding diagonal frequency feature error maps.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;The paper was presented as an oral at the conference and drew attention from scholars at multiple research institutions; Figure 2 shows the paper authors at the conference.&lt;/p&gt;
+&lt;p&gt;
+&lt;figure class="lab-content-figure" id="figure-figure-2-conference-photo-of-the-paper-authors"&gt;
+&lt;div class="d-flex justify-content-center"&gt;
+&lt;div class="w-100"&gt;&lt;img alt="Conference photo of the paper authors"
+srcset="https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/02_hu_ba6abca8e090f495.webp 400w, https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/02_hu_d3bd7341492b1fc.webp 760w, https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/02_hu_bcbcbde7397d3ed8.webp 1200w"
+sizes="(max-width: 760px) 100vw, 760px"
+src="https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/02_hu_d3bd7341492b1fc.webp"
+width="760"
+height="569"
+loading="lazy"
+decoding="async"
+data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;figcaption&gt;Figure 2. Conference photo of the paper authors&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;
+&lt;figure class="lab-content-figure" id="figure-figure-2-conference-photo-of-the-paper-authors"&gt;
+&lt;div class="d-flex justify-content-center"&gt;
+&lt;div class="w-100"&gt;&lt;img alt="Conference photo of the paper authors"
+srcset="https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/03_hu_4df69d9ba41b8fa6.webp 400w, https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/03_hu_3dcf08f8fe843898.webp 760w, https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/03_hu_7b7b10795313a455.webp 1200w"
+sizes="(max-width: 760px) 100vw, 760px"
+src="https://tianyx325.github.io/lab_xiao/blog/2026-icassp-fedd-net/gallery/03_hu_3dcf08f8fe843898.webp"
+width="760"
+height="568"
+loading="lazy"
+decoding="async"
+data-zoomable /&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;figcaption&gt;Figure 2. Conference photo of the paper authors&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/p&gt;
+&lt;h2 id="venue-and-funding"&gt;Venue and funding&lt;/h2&gt;
+&lt;p&gt;ICASSP is hosted by the IEEE Signal Processing Society and is the world&amp;rsquo;s largest and most authoritative flagship conference in signal processing; it is also a CCF B class international academic conference recognized by the China Computer Federation. This edition received 11,120 valid submissions with an overall acceptance rate of 40%. The result reflects the research strength of the school in multimedia and the steady improvement of talent training in computer science and technology. This work was supported by NSFC General Projects (62371389, 62031023) and the Shaanxi Provincial Department of Education Scientific Research Program (25JK0382).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Paper:&lt;/strong&gt; &lt;a href="https://doi.org/10.1109/ICASSP55912.2026.11462537" class="lab-ext" target="_blank" rel="noopener"&gt;https://doi.org/10.1109/ICASSP55912.2026.11462537&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Code:&lt;/strong&gt; &lt;a href="https://github.com/CodeSet1/FEDD-Net" class="lab-ext" target="_blank" rel="noopener"&gt;https://github.com/CodeSet1/FEDD-Net&lt;/a&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Citation:&lt;/strong&gt; Wengai Li, Zhaolin Xiao, Haonan Su, and Qifeng Guo. FEDD-Net: A Frequency Diagonal Feature Enhanced Dual-Branch Diffusion Network for Low-Light Image Enhancement [C]. In Proceedings of the 51th IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP ’26). Barcelona, Spain, 2026, pp 8757-8761.&lt;/p&gt;</description></item></channel></rss>
