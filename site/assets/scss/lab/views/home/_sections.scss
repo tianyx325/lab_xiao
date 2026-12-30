@@ -639,3 +639,117 @@ $lab-home-sections: (
   }
 }
 
+
+/* ── First-screen redesign · 导师团队 (approved 2026-12-30 mockup) ──
+   Scoped to the homepage advisors strip only: centred title with hairlines
+   and a short blue rule, three narrower/taller white horizontal cards
+   (~1260px container, ~140px tall), circular avatars, name above role,
+   chevron. Pulled up so nav + hero + advisor cards fit one desktop screen.
+   Outcomes / news / members page are untouched. */
+.home-section.lab-people-head .section-head::before {
+  background: linear-gradient(90deg, transparent, $lab-fs-border);
+}
+
+.home-section.lab-people-head .section-head::after {
+  background: linear-gradient(270deg, transparent, $lab-fs-border);
+}
+
+.home-section.lab-people-head .section-head h2 {
+  font-family: $lab-fs-serif;
+  color: $lab-fs-navy;
+}
+
+body.dark .home-section.lab-people-head .section-head h2 {
+  color: var(--lab-color-fg);
+}
+
+.home-section.lab-people-head .section-head h2::after {
+  width: 2.75rem;
+  height: 4px;
+  background: $lab-fs-blue;
+}
+
+@include lab-bp-up(lg) {
+  body.lab-page--home .lab-people-section .lab-people-grid--advisors {
+    --lab-advisor-grid-w: min(78.75rem, calc(100vw - 2 * var(--lab-page-gutter)));
+    width: var(--lab-advisor-grid-w);
+    max-width: none;
+    margin-left: calc((100% - var(--lab-advisor-grid-w)) / 2);
+    margin-right: 0;
+    gap: 1.375rem;
+  }
+}
+
+body.lab-page--home .lab-people-grid--advisors .lab-member-card {
+  min-height: 8.75rem;
+  padding: 1.375rem 1.75rem;
+  gap: 1.25rem;
+  border: $lab-hairline solid $lab-fs-border;
+  border-radius: 1.5rem;
+  background: $lab-home-card;
+  box-shadow: 0 8px 28px color-mix(in srgb, $lab-fs-navy 7%, transparent);
+}
+
+body.lab-page--home .lab-people-grid--advisors a.lab-member-card:hover {
+  border-color: color-mix(in srgb, $lab-fs-blue 45%, $lab-fs-border);
+  box-shadow: 0 12px 32px color-mix(in srgb, $lab-fs-navy 10%, transparent);
+  transform: translateY(-2px);
+}
+
+body.lab-page--home .lab-people-grid--advisors a.lab-member-card:focus-visible {
+  outline: $lab-focus-width solid $lab-fs-blue;
+  outline-offset: 3px;
+}
+
+body.lab-page--home .lab-people-grid--advisors .lab-member-card-avatar {
+  width: 6rem;
+  height: 6rem;
+  border: 3px solid $lab-home-card;
+  box-shadow:
+    0 0 0 $lab-hairline $lab-fs-border,
+    0 6px 16px color-mix(in srgb, $lab-fs-navy 12%, transparent);
+}
+
+body.lab-page--home .lab-people-grid--advisors .lab-member-card-name {
+  font-family: $lab-fs-serif;
+  font-size: 1.375rem;
+  color: $lab-fs-ink;
+  white-space: nowrap;
+}
+
+body.lab-page--home .lab-people-grid--advisors a.lab-member-card:hover .lab-member-card-name {
+  color: $lab-fs-blue;
+}
+
+body.lab-page--home .lab-people-grid--advisors .lab-member-card-role {
+  font-size: 0.90625rem;
+  line-height: 1.7;
+  color: $lab-fs-muted;
+}
+
+body.lab-page--home .lab-people-grid--advisors .lab-member-card-arrow {
+  width: 2.375rem;
+  height: 2.375rem;
+  background: $lab-fs-arrow-bg;
+  color: $lab-fs-blue;
+}
+
+body.lab-page--home .lab-people-grid--advisors a.lab-member-card:hover .lab-member-card-arrow {
+  background: $lab-fs-blue;
+  color: $lab-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.lab-page--home .lab-people-grid--advisors a.lab-member-card:hover {
+    transform: none;
+  }
+}
+
+/* Dark mode keeps the night card surface; only the ink flips back. */
+body.dark.lab-page--home .lab-people-grid--advisors .lab-member-card-name {
+  color: var(--lab-color-fg);
+}
+
+body.dark.lab-page--home .lab-people-grid--advisors .lab-member-card-role {
+  color: var(--lab-color-fg-muted);
+}

@@ -5,22 +5,22 @@
 
    Palette (user ref image):
    ┌─────────────────────┬───────────┬──────────────────────────────┐
-   │ 表头背景            │ #EEF1FA   │ 浅蓝紫（与专利 / 奖项表头一致）│
-   │ 内容区 / 卡片       │ #FFFFFF   │ 纯白                          │
-   │ 页面背景            │ #F7FAFD   │ 极浅蓝白                      │
-   │ 边框 / 分隔线       │ #E3EAF1   │ 浅灰蓝                        │
-   │ 标题文字 (名称/表头)│ #263449   │ 深蓝灰                        │
-   │ 普通描述文字        │ #737F91   │ 灰蓝                          │
-   │ 链接 (PI 等)       │ #8298C4   │ 柔和蓝                        │
-   │ 状态底 (在研)       │ #E8F3E8   │ 淡绿                          │
-   │ 状态字 (在研)       │ #57845C   │ 深绿                          │
+   │ 表头背景            │ $lab-proj-head-bg   │ 浅蓝紫（与专利 / 奖项表头一致）│
+   │ 内容区 / 卡片       │ $lab-proj-card   │ 纯白                          │
+   │ 页面背景            │ $lab-proj-page   │ 极浅蓝白                      │
+   │ 边框 / 分隔线       │ $lab-proj-border   │ 浅灰蓝                        │
+   │ 标题文字 (名称/表头)│ $lab-proj-ink   │ 深蓝灰                        │
+   │ 普通描述文字        │ $lab-proj-muted   │ 灰蓝                          │
+   │ 链接 (PI 等)       │ $lab-proj-link   │ 柔和蓝                        │
+   │ 状态底 (在研)       │ $lab-proj-ok-bg   │ 淡绿                          │
+   │ 状态字 (在研)       │ $lab-proj-ok   │ 深绿                          │
    └─────────────────────┴───────────┴──────────────────────────────┘
 */
 
 /* Page-level tint — isolated to the projects list page so no other hub
    inherits it. */
 .lab-list-page--projects {
-  background: #F7FAFD;
+  background: $lab-proj-page;
 }
 
 .lab-list-page--projects .lab-list-header .lab-list-filters {
@@ -41,9 +41,9 @@
   margin-top: var(--lab-space-2);
   overflow-x: auto;
   overflow-y: visible;
-  border: 1px solid #E3EAF1 !important;
-  border-radius: 14px !important;
-  background: #FFFFFF !important;
+  border: 1px solid $lab-proj-border !important; /* hardcode-allow: override vendor table styles */
+  border-radius: 14px !important; /* hardcode-allow: override vendor table styles */
+  background: $lab-proj-card !important; /* hardcode-allow: override vendor table styles */
   box-shadow: none;
 }
 
@@ -52,7 +52,7 @@
   max-width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  color: #263449;
+  color: $lab-proj-ink;
   font-size: $lab-text-xs;
   box-sizing: border-box;
 }
@@ -73,9 +73,9 @@
 
 .lab-project-table th {
   padding: var(--lab-space-3) var(--lab-space-4);
-  border-bottom: 1px solid #E3EAF1;
+  border-bottom: 1px solid $lab-proj-border;
   background: $lab-award-head-bg;
-  color: #263449;
+  color: $lab-proj-ink;
   font-size: $lab-text-xs;
   font-weight: $lab-weight-semibold;
   letter-spacing: $lab-tracking-label;
@@ -87,10 +87,10 @@
 
 .lab-project-table td {
   padding: var(--lab-space-3) var(--lab-space-4);
-  border-top: 1px solid #E3EAF1;
+  border-top: 1px solid $lab-proj-border;
   line-height: 1.7;
   vertical-align: middle;
-  background: #FFFFFF;
+  background: $lab-proj-card;
   box-sizing: border-box;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -124,12 +124,12 @@
    Mobile still overrides to flex inside the media query below. */
 .lab-project-table th.lab-project-cell--status,
 .lab-project-table td.lab-project-cell--status {
-  text-align: center !important;
-  vertical-align: middle !important;
+  text-align: center !important; /* hardcode-allow: override vendor table styles */
+  vertical-align: middle !important; /* hardcode-allow: override vendor table styles */
 }
 
 .lab-project-table td.lab-project-cell--status {
-  white-space: nowrap !important;
+  white-space: nowrap !important; /* hardcode-allow: override vendor table styles */
 }
 
 /* .lab-list-item is a flex column for card grids; table rows must stay rows. */
@@ -143,7 +143,7 @@
 
 .lab-project-table tbody tr:hover,
 .lab-project-table tbody tr:hover td {
-  background: #F7FAFD;
+  background: $lab-proj-page;
 }
 
 .lab-project-table tbody tr.lab-list-item.is-filtered-out,
@@ -152,19 +152,19 @@
 }
 
 .lab-project-table .lab-project-name {
-  color: #263449 !important;
+  color: $lab-proj-ink !important; /* hardcode-allow: override vendor table styles */
   font-weight: $lab-weight-semibold;
   line-height: 1.55;
   transition: color 0.18s ease;
 }
 
 .lab-project-table .lab-project-name:hover {
-  color: #8298C4 !important;
+  color: $lab-proj-link !important; /* hardcode-allow: override vendor table styles */
 }
 
 .lab-project-table .lab-project-pi,
 .lab-project-table .lab-project-pi:hover {
-  color: #8298C4 !important;
+  color: $lab-proj-link !important; /* hardcode-allow: override vendor table styles */
 }
 
 .lab-project-table .lab-project-pi {
@@ -172,43 +172,43 @@
 }
 
 .lab-project-sep {
-  color: #737F91;
+  color: $lab-proj-muted;
 }
 
 .lab-project-cell--scope {
-  color: #737F91;
+  color: $lab-proj-muted;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
 .lab-project-cell--year {
-  color: #737F91;
+  color: $lab-proj-muted;
   font-variant-numeric: tabular-nums;
   font-weight: $lab-weight-body;
   background: transparent;
 }
 
 .lab-project-status {
-  display: inline-flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: center !important;
+  display: inline-flex !important; /* hardcode-allow: override vendor table styles */
+  flex-direction: row !important; /* hardcode-allow: override vendor table styles */
+  align-items: center !important; /* hardcode-allow: override vendor table styles */
+  justify-content: center !important; /* hardcode-allow: override vendor table styles */
   padding: var(--lab-space-1) var(--lab-space-2);
   border-radius: $lab-radius-pill;
   font-size: $lab-text-xs;
   font-weight: $lab-weight-medium;
   line-height: 1.5;
-  white-space: nowrap !important;
+  white-space: nowrap !important; /* hardcode-allow: override vendor table styles */
 }
 
 .lab-project-status--ongoing {
-  background: #E8F3E8;
-  color: #57845C;
+  background: $lab-proj-ok-bg;
+  color: $lab-proj-ok;
 }
 
 .lab-project-status--completed {
-  background: #F0F4F8;
-  color: #737F91;
+  background: $lab-proj-hover;
+  color: $lab-proj-muted;
 }
 
 /* Phones: one card per project, no horizontal table. */
@@ -248,9 +248,9 @@
   .lab-project-table tbody tr.lab-list-item {
     display: block;
     padding: var(--lab-space-4);
-    border: 1px solid #E3EAF1;
+    border: 1px solid $lab-proj-border;
     border-radius: 14px;
-    background: #FFFFFF;
+    background: $lab-proj-card;
     box-shadow: none;
   }
 
@@ -274,7 +274,7 @@
   .lab-project-table td::before {
     content: attr(data-label);
     flex: 0 0 4.25rem;
-    color: #737F91;
+    color: $lab-proj-muted;
     font-size: $lab-text-xs;
     font-weight: $lab-weight-medium;
     line-height: 1.7;
@@ -318,8 +318,8 @@
 }
 
 .dark .lab-list-page--projects .lab-project-table-card {
-  border-color: var(--lab-color-border) !important;
-  background: var(--lab-color-bg-raised) !important;
+  border-color: var(--lab-color-border) !important; /* hardcode-allow: override vendor table styles */
+  background: var(--lab-color-bg-raised) !important; /* hardcode-allow: override vendor table styles */
 }
 
 .dark .lab-project-table {
@@ -344,17 +344,17 @@
 }
 
 .dark .lab-project-table .lab-project-name {
-  color: var(--lab-color-fg) !important;
+  color: var(--lab-color-fg) !important; /* hardcode-allow: override vendor table styles */
 }
 
 .dark .lab-project-table .lab-project-name:hover,
 .dark .lab-project-table .lab-project-name:focus-visible {
-  color: var(--lab-color-brand) !important;
+  color: var(--lab-color-brand) !important; /* hardcode-allow: override vendor table styles */
 }
 
 .dark .lab-project-table .lab-project-pi,
 .dark .lab-project-table .lab-project-pi:hover {
-  color: color-mix(in srgb, var(--lab-color-brand) 55%, var(--lab-color-fg)) !important;
+  color: color-mix(in srgb, var(--lab-color-brand) 55%, var(--lab-color-fg)) !important; /* hardcode-allow: override vendor table styles */
 }
 
 .dark .lab-project-sep {

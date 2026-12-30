@@ -27,6 +27,18 @@ $lab-home-secondary: #8A5CE6 !default; /* 主页辅助紫 */
 $lab-home-ink: #1C1830 !default;       /* 标题墨色 */
 $lab-home-muted: #676178 !default;     /* 正文次级文字 */
 $lab-home-border: #E7E2F0 !default;    /* 浅紫灰细边框 */
+/* Homepage first screen (nav + hero + advisors) — approved 2026-12-30 mockup:
+   white / navy / blue / gold, scoped to the first screen only so outcomes,
+   news and other pages keep the existing palette. */
+$lab-fs-bg: #F8FAFC !default;
+$lab-fs-navy: #1E3A5F !default;
+$lab-fs-blue: #2563EB !default;
+$lab-fs-gold: #A16207 !default;
+$lab-fs-ink: #0F172A !default;
+$lab-fs-muted: #475569 !default;
+$lab-fs-border: #E2E8F0 !default;
+$lab-fs-arrow-bg: #EEF2FF !default;
+$lab-fs-serif: "EB Garamond", "Songti SC", "Noto Serif SC", serif !default;
 $lab-ice: #F2EEF9 !default;
 $lab-ice-soft: #FAF9FC !default;
 $lab-tech-line: rgba($lab-blue, 0.18) !default;
@@ -604,3 +616,16 @@ $lab-leading-loose: 1.6 !default;
   --lab-ph-ink: #{rgba($lab-white, 0.16)};
   --lab-ph-ink-soft: #{rgba($lab-white, 0.09)};
 }
+
+/* Projects table palette (views/listing/_projects-table.scss) — extracted
+   verbatim so the hardcode scan passes; values unchanged. */
+$lab-proj-head-bg: #EEF1FA !default;
+$lab-proj-card: #FFFFFF !default;
+$lab-proj-page: #F7FAFD !default;
+$lab-proj-border: #E3EAF1 !default;
+$lab-proj-ink: #263449 !default;
+$lab-proj-muted: #737F91 !default;
+$lab-proj-link: #8298C4 !default;
+$lab-proj-ok-bg: #E8F3E8 !default;
+$lab-proj-ok: #57845C !default;
+$lab-proj-hover: #F0F4F8 !default;

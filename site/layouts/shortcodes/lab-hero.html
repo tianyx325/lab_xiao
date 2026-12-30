@@ -11,6 +11,7 @@
 {{- $is_en := eq site.Language.Lang "en" -}}
 {{- $name := site.Title | default ($lab.name | default "") -}}
 {{- $accent := cond $is_en "Lab" "实验室" -}}
+{{- $eyebrow := cond $is_en "Xi'an University of Technology · School of Computer Science and Engineering" "西安理工大学 · 计算机科学与工程学院" -}}
 {{- $motto := cond $is_en "Depth Perception · Intelligent Applications · Action Understanding" "深度感知 · 智能应用 · 动作理解" -}}
 {{- $lead := cond $is_en "Research on large models and agents, low-light vision, depth estimation, and human action recognition — exploring frontier technologies in artificial intelligence and computer vision." "聚焦大模型与智能体、弱光视觉、深度估计及人体动作识别等研究领域，探索人工智能与计算机视觉前沿技术。" -}}
 {{- /* Two-line wordmark. Keep the connector 「与」 on the first line so it
@@ -37,6 +38,7 @@
 <div class="lab-hero-stage">
   <div class="lab-hero">
     <div class="lab-hero-copy">
+      <p class="lab-hero-eyebrow">{{ $eyebrow }}</p>
       <h1 class="lab-hero-brand">
         {{- if $is_en -}}
         <span class="lab-hero-brand-line">
