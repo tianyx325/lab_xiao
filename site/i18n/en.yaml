@@ -60,6 +60,12 @@
 - id: lab_projects_col_status
   translation: Status
 
+- id: lab_research_col_area
+  translation: Research area
+
+- id: lab_research_col_detail
+  translation: Research content
+
 - id: lab_measure_item
   translation: items
 
@@ -278,6 +284,11 @@
 
 - id: lab_people_lead
   translation: '{{ . }} members'
+
+
+
+
+
 
 - id: lab_filter_clear
   translation: Clear filters
