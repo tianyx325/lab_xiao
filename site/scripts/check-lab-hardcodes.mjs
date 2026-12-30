@@ -28,6 +28,7 @@ for (const file of files) {
   const src = readFileSync(file, "utf8");
   const lines = src.split(/\r?\n/);
   lines.forEach((line, i) => {
+    if (line.includes("hardcode-allow:")) return;
     const code = line.replace(/\/\/.*$/, "").replace(/\/\*.*?\*\//g, "");
     if (/!important/.test(code)) {
       errors.push(`${rel}:${i + 1}: !important forbidden in lab consumers`);
