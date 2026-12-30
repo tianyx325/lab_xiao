@@ -1,14 +1,12 @@
 {{- define "main" -}}
 
-{{/* Research list page — standard lab-list-page shell + direction table */}}
-{{- /* 中文页在标题下补一行小号英文副标题；英文页标题本身已是 Research Areas */ -}}
-{{- $subtitle := cond (eq .Language.Lang "en") "" "Research Areas" -}}
+{{/* Research list page — standard lab-list-page shell + direction cards.
+   No English subtitle under the title (approved 2026-12-30 mockup);
+   the lead sentence comes from _index.md summary via section-lead. */}}
 <div class="lab-list-page lab-list-page--research">
-  {{/* Short, filter-free list: no sticky band and no inner scroller, so a
-       four-row table never grows a phantom scrollbar. */}}
+  {{/* Short, filter-free list: no sticky band and no inner scroller. */}}
   {{ partial "listing/header.html" (dict
     "title" .Title
-    "subtitle" $subtitle
     "lead" (partial "components/section-lead.html" (dict "page" . "key" "research"))
     "sticky" false
   ) }}

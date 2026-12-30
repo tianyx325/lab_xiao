@@ -7,6 +7,11 @@ summary: This research area studies task planning, tool use, and multi-agent col
 tags:
 - Large models
 - Agents
+keywords:
+- Task planning
+- Tool use
+- Multi-agent collaboration
+- Scenario evaluation
 ---
 
 This research area centers on decision-making in the perceive–plan–act loop: enabling models to understand task goals, invoke external tools and knowledge, and deliver measurable, deployable intelligent applications in specialized domains.

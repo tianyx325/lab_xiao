@@ -60,12 +60,6 @@
 - id: lab_projects_col_status
   translation: 状态
 
-- id: lab_research_col_area
-  translation: 研究方向
-
-- id: lab_research_col_detail
-  translation: 研究内容
-
 - id: lab_measure_item
   translation: 条
 
@@ -284,11 +278,6 @@
 
 - id: lab_people_lead
   translation: '{{ . }}团队成员'
-
-
-
-
-
 
 - id: lab_filter_clear
   translation: 清除筛选

@@ -32,4 +32,6 @@ Retired list URLs (redirect only — do not put entities here as second source):
 
 **projects/\*/index.md**: `title` (optional: `authors`, `external_link`)
 
+**research/\*/index.md**: `title`, `weight`, `summary` (optional: `keywords` — card tags on `/research/`, `placeholder_art` — card icon key)
+
 Validate: `npm run check:content`
