@@ -1,37 +1,40 @@
-{{- /* /research/ — 研究方向双列表格。
-   桌面端渲染为真正的 <table>（研究方向 / 研究内容）；手机端由
-   _research-table.scss 把每一行折叠成纵向信息卡片。
-   数据取自 content/research 下各页面 front matter 的 title + summary。 */ -}}
+{{- /* /research/ — 研究方向卡片（2×2，手机端一列）。
+   文件名沿用旧表格时期的 research-table，渲染已改为白色卡片：
+   线条图标 + 方向名（链接到详情页）+ 介绍 + 关键词标签。
+   数据取自 content/research 各页面 front matter 的
+   title + summary + keywords；图标按 placeholder_art 选择。
+   无编号、无「查看相关成果」链接（2026-12-30 用户确认的效果图）。 */ -}}
 {{- $pages := where site.RegularPages "Section" "research" -}}
 {{- $pages = sort $pages "Weight" "asc" -}}
 {{- if not $pages -}}
   {{- $pages = where (where site.Pages "Section" "research") "Kind" "page" -}}
   {{- $pages = sort $pages "Weight" "asc" -}}
 {{- end -}}
-{{- $areaLabel := i18n "lab_research_col_area" -}}
-{{- $detailLabel := i18n "lab_research_col_detail" -}}
-<div class="lab-research-table-wrap">
-  <table class="lab-research-table">
-    <colgroup>
-      <col class="lab-research-col--area">
-      <col class="lab-research-col--detail">
-    </colgroup>
-    <thead>
-      <tr>
-        <th scope="col">{{ $areaLabel }}</th>
-        <th scope="col">{{ $detailLabel }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{- range $i, $p := $pages }}
-      <tr>
-        <th scope="row" class="lab-research-cell--area">
-          <span class="lab-research-num">{{ printf "%02d" (add $i 1) }}</span>
-          <a class="lab-research-name" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
-        </th>
-        <td class="lab-research-cell--detail">{{ $p.Params.summary | default $p.Summary | plainify }}</td>
-      </tr>
+<div class="lab-research-grid">
+  {{- range $pages }}
+  <article class="lab-research-card">
+    <div class="lab-research-icon" aria-hidden="true">
+      {{- if eq .Params.placeholder_art "agent" }}
+      <svg viewBox="0 0 24 24" focusable="false"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/><circle cx="12" cy="12" r="1.6"/></svg>
+      {{- else if eq .Params.placeholder_art "lowlight" }}
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M18.5 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5Z"/></svg>
+      {{- else if eq .Params.placeholder_art "depth" }}
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 3.5 7.8 12 12.6l8.5-4.8L12 3Z"/><path d="m3.5 12.4 8.5 4.8 8.5-4.8"/><path d="m3.5 17 8.5 4.8 8.5-4.8" opacity=".45"/></svg>
+      {{- else if eq .Params.placeholder_art "action" }}
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="13.5" cy="4" r="1.9"/><path d="M13 6.8 10.2 11.5l2.6 3L11 20.5M10.2 11.5 6.8 13.8M12.8 14.5l3.2 2 1 4M13.2 8.2l3.4 1.8 2.6-.6"/></svg>
       {{- end }}
-    </tbody>
-  </table>
+    </div>
+    <h2 class="lab-research-card-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+    <p class="lab-research-card-text">{{ .Params.summary | default .Summary | plainify }}</p>
+    {{- with .Params.keywords }}
+    <ul class="lab-research-tags">
+      {{- range . }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </article>
+  {{- end }}
 </div>

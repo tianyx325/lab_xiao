@@ -6,6 +6,11 @@ placeholder_art: lowlight
 summary: This research area studies image and video enhancement, denoising, and feature representation under low illumination and complex lighting, improving the usability of downstream tasks such as focusing, matching, and reconstruction.
 tags:
 - Low-light enhancement
+keywords:
+- Image enhancement
+- Video enhancement
+- Denoising
+- Feature representation
 ---
 
 This research area targets degraded conditions such as low illumination, high noise, and complex lighting. We study restoration, enhancement, and robust feature representation so that enhanced results are not only visually better but also useful for downstream tasks such as focusing, matching, optical flow, and reconstruction.

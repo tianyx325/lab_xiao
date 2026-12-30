@@ -6,6 +6,11 @@ placeholder_art: depth
 summary: This research area studies depth estimation for monocular, low-light, and event-camera settings in both standard and degraded conditions, exploring semantic guidance, multimodal fusion, and robust 3D perception.
 tags:
 - Depth estimation
+keywords:
+- Monocular depth
+- Low-light depth
+- Event cameras
+- 3D perception
 ---
 
 This research area studies depth estimation methods that recover 3D structure from 2D observations, covering monocular vision, low-light conditions, and emerging sensors such as event cameras. The work supports 3D perception, reconstruction, and downstream decision-making.

@@ -6,6 +6,11 @@ placeholder_art: action
 summary: This research area focuses on human behavior understanding. We develop skeleton-based and visual-feature-based action recognition methods, covering spatiotemporal modeling, robust representation, and behavior understanding in real-world applications.
 tags:
 - Action recognition
+keywords:
+- Skeleton-based action
+- Spatiotemporal modeling
+- Robust representation
+- Behavior understanding
 ---
 
 This research area focuses on human behavior understanding. We study methods for recognizing and analyzing actions from video and skeleton sequences, with an emphasis on spatiotemporal modeling and robustness in real-world settings. Applications include human–computer interaction, intelligent surveillance, and behavior analysis.
