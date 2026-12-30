@@ -27,6 +27,18 @@ $lab-home-secondary: #8A5CE6 !default; /* 主页辅助紫 */
 $lab-home-ink: #1C1830 !default;       /* 标题墨色 */
 $lab-home-muted: #676178 !default;     /* 正文次级文字 */
 $lab-home-border: #E7E2F0 !default;    /* 浅紫灰细边框 */
+/* Homepage first screen (nav + hero + advisors) — approved 2026-12-30 mockup:
+   white / navy / blue / gold, scoped to the first screen only so outcomes,
+   news and other pages keep the existing palette. */
+$lab-fs-bg: #F8FAFC !default;
+$lab-fs-navy: #1E3A5F !default;
+$lab-fs-blue: #2563EB !default;
+$lab-fs-gold: #A16207 !default;
+$lab-fs-ink: #0F172A !default;
+$lab-fs-muted: #475569 !default;
+$lab-fs-border: #E2E8F0 !default;
+$lab-fs-arrow-bg: #EEF2FF !default;
+$lab-fs-serif: "EB Garamond", "Songti SC", "Noto Serif SC", serif !default;
 $lab-ice: #F2EEF9 !default;
 $lab-ice-soft: #FAF9FC !default;
 $lab-tech-line: rgba($lab-blue, 0.18) !default;

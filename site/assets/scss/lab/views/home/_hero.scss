@@ -13,21 +13,16 @@
      keeps the existing night tokens untouched. */
 
 body.lab-page--home:not(.dark) {
-  --lab-color-bg: #{$lab-home-bg};
+  --lab-color-bg: #{$lab-fs-bg};
   --lab-color-bg-raised: #{$lab-home-card};
   --lab-color-fg: #{$lab-home-ink};
   --lab-color-fg-muted: #{$lab-home-muted};
   --lab-color-border: #{$lab-home-border};
   --lab-color-brand: #{$lab-home-primary};
-  background-color: var(--lab-color-bg);
-  /* Barely-there blue-white → pale purple-white wash across the whole page
-     (single continuous layer on the page ground, so no section seam). */
-  background-image: linear-gradient(
-    180deg,
-    $lab-home-bg 0%,
-    color-mix(in srgb, $lab-home-primary 2%, $lab-home-bg) 48%,
-    color-mix(in srgb, $lab-home-secondary 5%, $lab-home-bg) 100%
-  );
+  /* Flat first-screen ground: hero copy and photo blend straight into it,
+     no white panel and no colour wash seam. */
+  background-color: $lab-fs-bg;
+  background-image: none;
 }
 
 /* Homepage navbar: keep the white translucent capsule, just lighten its
@@ -66,8 +61,8 @@ body.lab-page--home .page-header.scrolled {
   overflow: clip;
   display: block;
   margin: 0;
-  padding-top: clamp(2.75rem, 5vw, 4rem);
-  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
   /* No section-level colour: the page ground shows through hero + areas. */
   background: transparent;
 }
@@ -75,27 +70,8 @@ body.lab-page--home .page-header.scrolled {
 /* Two soft glows + nothing else. Both fade to transparent inside the section
    so they can never form a visible colour block or boundary line. */
 .home-section.lab-hero-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: $lab-z-base;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      34rem 26rem at 84% 22%,
-      color-mix(in srgb, $lab-home-secondary 10%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      46rem 26rem at 94% 2%,
-      color-mix(in srgb, $lab-home-primary 6%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(
-      36rem 24rem at 4% 30%,
-      color-mix(in srgb, $lab-home-primary 5%, transparent),
-      transparent 66%
-    );
+  /* First-screen redesign: no tinted glows behind the hero. */
+  content: none;
 }
 
 /* Hero copy keeps the 1200px column left edge (same as the research cards
@@ -123,7 +99,7 @@ body.lab-page--home .page-header.scrolled {
 .lab-hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.25rem, 2vw, 1.75rem);
   width: 100%;
@@ -144,18 +120,34 @@ body.lab-page--home .page-header.scrolled {
   min-width: 0;
   max-width: none;
   margin: 0;
-  padding: 0;
+  /* Copy block sits slightly lower, optically centred against the photo;
+     padding (not transform) keeps the CTAs fully inside the section. */
+  padding: 1.5rem 0 0.5rem;
+}
+
+.lab-hero-eyebrow {
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: $lab-fs-gold;
+}
+
+body.dark .lab-hero-eyebrow {
+  color: var(--lab-color-fg-muted);
 }
 
 /* ── Wordmark ── */
 .lab-hero-brand {
   margin: 0;
   padding: 0;
-  font-size: clamp(2.3rem, 3.85vw, 3.35rem);
-  font-weight: $lab-weight-semibold;
+  font-family: $lab-fs-serif;
+  font-size: clamp(2.6rem, 4.7vw, 4.25rem);
+  font-weight: 800;
   letter-spacing: -0.005em;
   line-height: 1.18;
-  color: var(--lab-color-fg);
+  color: $lab-fs-navy;
   text-align: left;
 }
 
@@ -164,40 +156,34 @@ body.lab-page--home .page-header.scrolled {
 }
 
 .lab-hero-brand-accent {
-  background-image: linear-gradient(120deg, $lab-home-primary 0%, $lab-home-secondary 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: $lab-fs-blue;
+}
+
+body.dark .lab-hero-brand {
+  color: var(--lab-color-fg);
 }
 
 /* ── Research motto ── */
 .lab-hero-motto {
   margin: clamp(1.25rem, 2vw, 1.65rem) 0 0;
-  font-size: clamp(1.08rem, 1.3vw, 1.25rem);
-  font-weight: $lab-weight-semibold;
+  font-size: clamp(1.15rem, 1.5vw, 1.3125rem);
+  font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.5;
-  color: var(--lab-color-fg);
+  color: $lab-fs-blue;
 }
 
 .lab-hero-motto::after {
-  content: "";
-  display: block;
-  width: 2.5rem;
-  height: 3px;
-  margin-top: 0.75rem;
-  border-radius: $lab-radius-pill;
-  background: linear-gradient(90deg, $lab-home-primary 0%, $lab-home-secondary 100%);
+  content: none;
 }
 
 .lab-hero-lead {
   margin: clamp(1rem, 1.7vw, 1.3rem) 0 0;
-  max-width: 34rem;
-  font-size: $lab-text-sm;
+  max-width: 40rem;
+  font-size: 1.15625rem;
   font-weight: $lab-weight-body;
-  line-height: 1.75;
-  color: var(--lab-color-fg-muted);
+  line-height: 1.85;
+  color: $lab-fs-muted;
 }
 
 /* ── CTAs ── */
@@ -214,10 +200,10 @@ body.lab-page--home .page-header.scrolled {
 .lab-hero .lab-btn--outline {
   box-sizing: border-box;
   gap: 0.55rem;
-  min-height: 3rem;
-  padding: 0 1.25rem;
+  min-height: 3.25rem;
+  padding: 0 2rem;
   border-radius: $lab-radius-pill;
-  font-size: $lab-text-sm;
+  font-size: 1.03125rem;
   font-weight: $lab-weight-semibold;
   line-height: 1;
   letter-spacing: $lab-tracking-ui;
@@ -232,31 +218,28 @@ body.lab-page--home .page-header.scrolled {
 
 .lab-hero .lab-btn--wash {
   border: 1px solid transparent;
-  background: linear-gradient(120deg, $lab-home-primary 0%, $lab-home-secondary 100%);
+  background: $lab-fs-navy;
   color: $lab-white;
-  box-shadow:
-    0 $lab-space-1 $lab-space-3 color-mix(in srgb, $lab-home-primary 22%, transparent),
-    inset 0 $lab-hairline 0 rgba($lab-white, 0.22);
+  box-shadow: none;
 }
 
 .lab-hero .lab-btn--outline {
-  border: 1px solid color-mix(in srgb, $lab-home-secondary 52%, $lab-home-primary);
-  background: var(--lab-color-bg-raised);
-  color: color-mix(in srgb, $lab-home-primary 82%, var(--lab-color-fg));
+  border: 1px solid $lab-fs-border;
+  background: $lab-home-card;
+  color: $lab-fs-navy;
 }
 
 .lab-hero .lab-btn--wash:hover {
   transform: translateY(-2px);
   color: $lab-white;
-  box-shadow:
-    0 $lab-space-2 $lab-space-5 color-mix(in srgb, $lab-home-primary 28%, transparent),
-    inset 0 $lab-hairline 0 rgba($lab-white, 0.26);
+  background: $lab-fs-blue;
+  box-shadow: none;
 }
 
 .lab-hero .lab-btn--outline:hover {
-  border-color: $lab-home-secondary;
-  background: color-mix(in srgb, $lab-home-secondary 9%, var(--lab-color-bg-raised));
-  color: color-mix(in srgb, $lab-home-secondary 45%, $lab-home-primary);
+  border-color: $lab-fs-blue;
+  background: $lab-home-card;
+  color: $lab-fs-blue;
 }
 
 .lab-hero .lab-btn--wash:active,
@@ -266,7 +249,7 @@ body.lab-page--home .page-header.scrolled {
 
 .lab-hero .lab-btn--wash:focus-visible,
 .lab-hero .lab-btn--outline:focus-visible {
-  outline: $lab-focus-width solid $lab-home-primary;
+  outline: $lab-focus-width solid $lab-fs-blue;
   outline-offset: 3px;
 }
 
@@ -326,20 +309,7 @@ body.lab-page--home .page-header.scrolled {
 /* Soft blue-violet bloom *behind* the photo — blurred pseudo-element only,
    the image above stays crisp. Stops fade gradually so no round edge shows. */
 .lab-hero-photo::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 6% -4% -10% 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, $lab-home-secondary 18%, transparent) 0%,
-    color-mix(in srgb, $lab-home-primary 10%, transparent) 42%,
-    transparent 74%
-  );
-  filter: blur(64px);
-  opacity: 0.5;
-  pointer-events: none;
+  content: none;
 }
 
 .lab-hero-photo img {
@@ -352,24 +322,25 @@ body.lab-page--home .page-header.scrolled {
   object-position: center;
   border-radius: 0;
   /* Slightly muted saturation so the blossoms don't overpower the page. */
-  filter: saturate(0.72) contrast(1.02) brightness(1.03);
+  filter: saturate(0.92) contrast(1.02) brightness(1.02);
   /* Edge feathering: smooth left reveal across ~41% of the width, light top
      fade and a 20% bottom fade into the page — right edge stays fully sharp. */
+  /* Four-edge feather into the page ground: long left transition, short
+     right/top/bottom fades; the gate, lanterns and blossoms stay clear. */
   -webkit-mask-image:
     linear-gradient(
       90deg,
       transparent 0%,
-      rgba($lab-black, 0.08) 8%,
-      rgba($lab-black, 0.28) 17%,
-      rgba($lab-black, 0.58) 26%,
-      rgba($lab-black, 0.85) 34%,
-      rgba($lab-black, 1) 41%
+      rgba($lab-black, 0.45) 20%,
+      rgba($lab-black, 1) 42%,
+      rgba($lab-black, 1) 92%,
+      transparent 100%
     ),
     linear-gradient(
       180deg,
       transparent 0%,
-      rgba($lab-black, 1) 4%,
-      rgba($lab-black, 1) 80%,
+      rgba($lab-black, 1) 10%,
+      rgba($lab-black, 1) 76%,
       transparent 100%
     );
   -webkit-mask-composite: source-in;
@@ -377,17 +348,16 @@ body.lab-page--home .page-header.scrolled {
     linear-gradient(
       90deg,
       transparent 0%,
-      rgba($lab-black, 0.08) 8%,
-      rgba($lab-black, 0.28) 17%,
-      rgba($lab-black, 0.58) 26%,
-      rgba($lab-black, 0.85) 34%,
-      rgba($lab-black, 1) 41%
+      rgba($lab-black, 0.45) 20%,
+      rgba($lab-black, 1) 42%,
+      rgba($lab-black, 1) 92%,
+      transparent 100%
     ),
     linear-gradient(
       180deg,
       transparent 0%,
-      rgba($lab-black, 1) 4%,
-      rgba($lab-black, 1) 80%,
+      rgba($lab-black, 1) 10%,
+      rgba($lab-black, 1) 76%,
       transparent 100%
     );
   mask-composite: intersect;
@@ -616,19 +586,19 @@ body.lab-page--home .page-header.scrolled {
   }
 
   .lab-hero-photo {
-    border-radius: 1.25rem;
+    border-radius: 0;
   }
 
   /* Tablet: photo stays inside the page gutters with its own rounded box,
      so the feathering eases back to a gentler left fade + top/bottom fade. */
   .lab-hero-photo img {
-    border-radius: 1.25rem;
+    border-radius: 0;
     -webkit-mask-image:
-      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.12) 8%, rgba($lab-black, 0.45) 18%, rgba($lab-black, 0.8) 27%, rgba($lab-black, 1) 36%),
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.12) 8%, rgba($lab-black, 0.45) 18%, rgba($lab-black, 0.8) 27%, rgba($lab-black, 1) 36%, rgba($lab-black, 1) 94%, transparent 100%),
       linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 83%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.12) 8%, rgba($lab-black, 0.45) 18%, rgba($lab-black, 0.8) 27%, rgba($lab-black, 1) 36%),
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.12) 8%, rgba($lab-black, 0.45) 18%, rgba($lab-black, 0.8) 27%, rgba($lab-black, 1) 36%, rgba($lab-black, 1) 94%, transparent 100%),
       linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 83%, transparent 100%);
     mask-composite: intersect;
   }
@@ -668,18 +638,18 @@ body.lab-page--home .page-header.scrolled {
 
   .lab-hero-photo {
     order: 2;
-    border-radius: 1.15rem;
+    border-radius: 0;
   }
 
   .lab-hero-photo img {
-    border-radius: 1.15rem;
+    border-radius: 0;
     /* Narrow screens: soften only the far-left edge so the gate, building
        and blossoms stay fully readable. */
     -webkit-mask-image:
-      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.16) 6%, rgba($lab-black, 0.52) 13%, rgba($lab-black, 1) 23%),
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.16) 6%, rgba($lab-black, 0.52) 13%, rgba($lab-black, 1) 23%, rgba($lab-black, 1) 95%, transparent 100%),
       linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 87%, transparent 100%);
     mask-image:
-      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.16) 6%, rgba($lab-black, 0.52) 13%, rgba($lab-black, 1) 23%),
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.16) 6%, rgba($lab-black, 0.52) 13%, rgba($lab-black, 1) 23%, rgba($lab-black, 1) 95%, transparent 100%),
       linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 87%, transparent 100%);
   }
 
